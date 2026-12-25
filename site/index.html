@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF0E4">
+<title>Tayo Pa Rin · gawan mo siya ng sulat</title>
+<meta name="description" content="Gawan mo siya ng sulat na date ninyo ang susi. May oras ninyong dalawa, bilang ng araw, at ang sulat mo. Libre, walang app, walang sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tayo Pa Rin">
+<meta property="og:title" content="Gawan mo siya ng sulat na date ninyo ang susi">
+<meta property="og:description" content="Ang passcode: ang date ninyo. May oras ninyong dalawa, bilang ng araw, at ang sulat mo. Libre.">
+<meta property="og:url" content="https://tayoparin.pages.dev/">
+<meta property="og:image" content="https://tayoparin.pages.dev/assets/img/preview-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosas na sobre na may pulang selyo at puso">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/maker.css">
+</head>
+<body class="look-0">
+<a class="skip" href="#form">Diretso sa paggawa</a>
+<p class="localnote" id="localNote" hidden>Test copy sa PC na 'to: ang link ay bubukas lang dito hangga't hindi pa naka-online.</p>
+
+<div class="layout">
+<div class="col-main">
+  <header class="hero">
+    <p class="brand"><span class="brand-env" aria-hidden="true"></span>Tayo Pa Rin <span class="ed" id="edBadge">libre</span></p>
+    <div class="hero-art" aria-hidden="true">
+      <span class="env hero-env"><span class="env-back"></span><span class="env-paper"><span class="env-paper-heart"></span><span class="env-paper-lines"></span></span><span class="env-pocket"></span><span class="env-flap"><span class="env-flap-in"></span></span><span class="env-seal"><svg viewBox="0 0 40 40"><path d="M20 33 C7 24 6 14 12 10.5 C16 8.3 19 10.5 20 13 C21 10.5 24 8.3 28 10.5 C34 14 33 24 20 33 Z"/></svg></span></span>
+      <span class="hero-tag hero-tag-a">Lipa · 11:58 PM</span>
+      <span class="hero-tag hero-tag-b">Dubai · 7:58 PM</span>
+    </div>
+    <h1>Gawan mo siya ng sulat na <em>date ninyo</em> ang susi.</h1>
+    <p class="lede">Ang passcode: ang date ninyo. Pagbukas niya, makikita niya ang oras ninyong dalawa, kung ilang araw na kayo, at ang sulat mo. Mga 5 minuto lang, walang app, walang sign-up.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#form">Simulan na</a>
+      <a class="btn btn-ghost" href="card.html#demo" id="demoLink">Tingnan ang demo</a>
+    </div>
+    <p class="demo-note">Ang demo ay kina Bea at Migs, kathang-isip na magkasintahan. Passcode: 10-23-2025.</p>
+  </header>
+
+  <form id="form" class="form" novalidate autocomplete="off">
+    <p class="err-summary" id="errSummary" role="alert" tabindex="-1" hidden></p>
+
+    <fieldset class="step">
+      <legend><span class="num">1</span>Kayong dalawa</legend>
+      <div class="row2">
+        <div class="field">
+          <label for="from">Pangalan mo</label>
+          <input id="from" name="from" type="text" maxlength="40" placeholder="hal. Bea" autocomplete="off" enterkeyhint="next">
+          <p class="msg" id="from-msg"></p>
+        </div>
+        <div class="field">
+          <label for="to">Pangalan niya</label>
+          <input id="to" name="to" type="text" maxlength="40" placeholder="hal. Migs" autocomplete="off" enterkeyhint="next">
+          <p class="msg" id="to-msg"></p>
+        </div>
+      </div>
+      <div class="row2 avatars">
+        <div class="field" role="radiogroup" aria-labelledby="avA-l">
+          <p class="lab" id="avA-l">Ikaw sa drawing</p>
+          <div class="av-pick" data-name="avA"></div>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="avB-l">
+          <p class="lab" id="avB-l">Siya sa drawing</p>
+          <div class="av-pick" data-name="avB"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend><span class="num">2</span>Ang date ninyo</legend>
+      <div class="field">
+        <label for="date">Kailan kayo nagsimula?</label>
+        <input id="date" name="date" type="date" min="1950-01-01" aria-describedby="date-help date-msg">
+        <p class="help" id="date-help">Ito ang <b>passcode</b>. Ita-type niya bilang buwan-araw-taon, hal. <b>02-14-2025</b>. Dito rin ibabase ang bilang ng "Day 427 natin".</p>
+        <p class="msg" id="date-msg"></p>
+      </div>
+      <div class="field">
+        <label for="hint">Hint para sa passcode <span class="opt">(pwedeng wala)</span></label>
+        <input id="hint" name="hint" type="text" maxlength="80" placeholder="hal. Kailan mo ako unang chinat?">
+        <p class="msg" id="hint-msg"></p>
+      </div>
+      <div class="honest" role="note">
+        <b>Sa totoo lang:</b> madaling hulaan ang isang petsa. Pang-sorpresa ang passcode, hindi pang-seguridad. Huwag maglagay ng sikreto, password, address o bank account number sa sulat. Makikita rin ng kahit sinong may link ang dalawang pangalan at ang hint.
+      </div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend><span class="num">3</span>Nasaan kayo?</legend>
+      <div class="row2">
+        <div class="field">
+          <label for="cityA">Ikaw</label>
+          <select id="cityA" name="cityA"></select>
+        </div>
+        <div class="field">
+          <label for="cityB">Siya</label>
+          <select id="cityB" name="cityB"></select>
+        </div>
+      </div>
+      <p class="help" id="cityInfo" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend><span class="num">4</span>Ang sulat</legend>
+      <div class="field">
+        <label for="letter">Sabihin mo na</label>
+        <textarea id="letter" name="letter" rows="7" placeholder="Migs,&#10;&#10;Alam kong pagod ka diyan…" aria-describedby="letter-count letter-msg"></textarea>
+        <p class="count" id="letter-count" aria-live="polite"></p>
+        <p class="msg" id="letter-msg"></p>
+      </div>
+      <details class="prompts" id="prompts" open>
+        <summary>Hirap magsimula? Sagutin ang kahit alin dito <span class="opt">(lahat optional)</span></summary>
+        <div class="prompt-list" id="promptList"></div>
+      </details>
+      <div class="field">
+        <label for="signoff">Pangwakas</label>
+        <input id="signoff" name="signoff" type="text" maxlength="60" placeholder="Sa'yo pa rin,">
+        <p class="help">Lalabas ang pangalan mo sa ilalim nito.</p>
+      </div>
+    </fieldset>
+
+
+    <div class="done-bar">
+      <div class="meter" id="meter" aria-live="polite">
+        <span class="meter-bar"><i id="meterFill"></i></span>
+        <span class="meter-text" id="meterText"></span>
+      </div>
+      <button type="submit" class="btn btn-big" id="makeBtn">Gawin ang link 💌</button>
+      <button type="button" class="linkbtn" id="clearBtn">Burahin lahat at magsimula ulit</button>
+    </div>
+    <div class="pv-bar"><button type="button" id="pvOpen" aria-controls="previewWrap" aria-expanded="false">👀 Silipin ang sulat</button></div>
+  </form>
+
+  <section class="result" id="result" hidden aria-labelledby="result-h" tabindex="-1">
+    <h2 id="result-h">Ayan na! 💌</h2>
+    <p>I-send mo sa kanya ang buong link na 'to. Huwag putulin o baguhin.</p>
+    <label class="sr-only" for="linkOut">Ang link ng sulat</label>
+    <textarea id="linkOut" class="link-out" readonly rows="4"></textarea>
+    <div class="result-btns">
+      <button type="button" class="btn" id="copyBtn">Kopyahin</button>
+      <button type="button" class="btn btn-ghost" id="shareBtn" hidden>I-share</button>
+      <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">Subukang buksan</a>
+    </div>
+    <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
+    <ul class="tips">
+      <li>Sabihin mo sa kanya na <b>date ninyo ang passcode</b>, buwan-araw-taon. O hayaan mong hulaan niya gamit ang hint.</li>
+      <li>Wala kaming kopya ng sulat. Nasa link lang talaga. Kapag nawala ang link, gawa ka na lang ng bago.</li>
+      <li id="tipLen"></li>
+    </ul>
+    <button type="button" class="linkbtn" id="editBtn">← Balikan at baguhin</button>
+  </section>
+
+  <footer class="foot">
+    <p>Walang account, walang tracking. Ang sulat ay nasa link mismo, naka-lock gamit ang date ninyo. Hindi ito ipinapadala sa amin.</p>
+    <p><a href="privacy.html">Privacy at mga patakaran</a></p>
+  </footer>
+</div>
+
+<aside class="col-preview" id="previewWrap" aria-label="Silip sa sulat">
+  <div class="pv-head">
+    <div class="pv-tabs" role="tablist" aria-label="Alin ang sisilipin">
+      <button type="button" role="tab" id="tabEnv" aria-selected="false" data-view="env">Sobre</button>
+      <button type="button" role="tab" id="tabCard" aria-selected="true" data-view="card">Sulat</button>
+    </div>
+    <button type="button" class="pv-close" id="pvClose" aria-label="Isara ang silip">✕</button>
+  </div>
+  <div class="phone"><iframe id="pv" src="card.html?preview=1" title="Silip: ganito ang makikita niya"></iframe></div>
+  <p class="pv-note">Silip lang ito. Sa totoong link, may passcode muna bago mabasa.</p>
+</aside>
+</div>
+
+<script src="assets/js/cities.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/characters.js"></script>
+<script src="assets/js/maker.js"></script>
+</body>
+</html>

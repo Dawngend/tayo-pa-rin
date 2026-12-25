@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF0E4">
+<title>May sulat para sa'yo 💌</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tayo Pa Rin">
+<meta property="og:title" content="May sulat para sa'yo 💌">
+<meta property="og:description" content="Naka-lock ito. Ang passcode: ang date ninyo.">
+<meta property="og:image" content="https://tayoparin.pages.dev/assets/img/preview-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosas na sobre na may pulang selyo at puso">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/card.css">
+</head>
+<body class="look-0" data-state="loading">
+<a class="skip" href="#c-letter">Diretso sa sulat</a>
+
+<div class="deco" aria-hidden="true">
+  <i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><i class="d d5"></i><i class="d d6"></i><i class="d d7"></i>
+</div>
+
+<p class="demo-ribbon" id="demoRibbon" hidden>DEMO · kathang-isip na magkasintahan</p>
+
+<main id="app">
+  <!-- The envelope stays on screen through the first steps; screens change around it. -->
+  <section class="stage" id="stage">
+    <div class="stage-top">
+      <p class="kicker" id="kicker">May sulat para sa'yo</p>
+      <h1 class="to-name" id="toName"></h1>
+    </div>
+
+    <button type="button" class="env-btn" id="envBtn" aria-label="Buksan ang sobre">
+      <span class="env" id="env" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-paper"><span class="env-paper-heart"></span><span class="env-paper-lines"></span></span>
+        <span class="env-pocket"></span>
+        <span class="env-flap"><span class="env-flap-in"></span></span>
+        <span class="env-seal"><svg viewBox="0 0 40 40"><path d="M20 33 C7 24 6 14 12 10.5 C16 8.3 19 10.5 20 13 C21 10.5 24 8.3 28 10.5 C34 14 33 24 20 33 Z"/></svg></span>
+      </span>
+    </button>
+
+    <div class="stage-bottom">
+      <p class="from-line" id="fromLine"></p>
+      <p class="tap-hint" id="tapHint">Pindutin ang sobre</p>
+    </div>
+
+    <!-- passcode -->
+    <div class="code" id="code" hidden>
+      <h2 class="code-title" id="codeTitle">Ilagay ang date natin</h2>
+      <p class="code-hint" id="codeHint"></p>
+      <div class="slots" id="slots" role="group" aria-labelledby="codeTitle" aria-describedby="slotHelp">
+        <span class="grp"><i></i><i></i><small>buwan</small></span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="grp"><i></i><i></i><small>araw</small></span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="grp yr"><i></i><i></i><i></i><i></i><small>taon</small></span>
+      </div>
+      <p class="sr-only" id="slotHelp">Walong numero: buwan, araw, taon. Halimbawa 0 2 1 4 2 0 2 5.</p>
+      <p class="code-msg" id="codeMsg" role="status" aria-live="polite"></p>
+      <div class="keypad" id="keypad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="back" aria-label="Burahin ang huling numero" class="k-alt">⌫</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="ok" aria-label="Buksan" class="k-ok">♥</button>
+      </div>
+    </div>
+
+
+    <!-- after closing -->
+    <div class="closed" id="closed" hidden>
+      <p class="closed-line" id="closedLine">Nandito lang 'to, kahit kailan mo gustong basahin ulit.</p>
+      <button type="button" class="btn" id="againBtn">Basahin ulit</button>
+      <p class="c-reply"><a class="btn btn-ghost reply" id="replyBtn2" href="index.html#form">Gumawa ng sariling sulat 💌</a></p>
+    </div>
+
+    <!-- broken link -->
+    <div class="err" id="err" hidden>
+      <h1 class="err-title" id="errTitle">Mukhang putol ang link</h1>
+      <p class="err-text" id="errText"></p>
+      <a class="btn btn-ghost" href="index.html" id="errMake">Gumawa ng sariling sulat</a>
+    </div>
+  </section>
+
+  <!-- the opened letter -->
+  <section class="card" id="card" hidden aria-label="Ang sulat">
+    <div class="card-inner">
+      <p class="c-to" id="cTo"></p>
+
+      <div class="c-day reveal">
+        <p class="c-day-top">Day</p>
+        <p class="c-day-num" id="cDayNum">1</p>
+        <p class="c-day-natin">natin</p>
+        <p class="c-day-since" id="cSince"></p>
+        <p class="c-mon" id="cMon" hidden></p>
+      </div>
+
+      <div class="c-clocks reveal" role="group" aria-label="Ang oras ninyong dalawa ngayon">
+        <div class="clk" id="clkA"><span class="clk-who"></span><span class="clk-city"></span><span class="clk-time"><b></b><small></small></span><span class="clk-part"></span></div>
+        <div class="clk-mid" aria-hidden="true"><span class="clk-line"></span><span class="clk-heart">♥</span><span class="clk-line"></span></div>
+        <div class="clk" id="clkB"><span class="clk-who"></span><span class="clk-city"></span><span class="clk-time"><b></b><small></small></span><span class="clk-part"></span></div>
+        <p class="c-km" id="cKm"></p>
+        <p class="c-gap" id="cGap"></p>
+      </div>
+
+      <figure class="c-scene reveal">
+        <canvas id="scene" role="img" aria-label="Drawing ninyong dalawa, magkausap sa phone"></canvas>
+      </figure>
+
+      <article class="c-letter reveal" id="c-letter" tabindex="-1" aria-label="Sulat">
+        <div class="stamp" aria-hidden="true"><span class="stamp-heart">♥</span><span class="stamp-route" id="stampRoute"></span></div>
+        <p class="l-date" id="lDate"></p>
+        <p class="l-to" id="lTo"></p>
+        <div class="l-body" id="lBody"></div>
+        <p class="l-sign" id="lSign"></p>
+        <p class="l-name" id="lName"></p>
+      </article>
+
+
+      <div class="c-end reveal">
+        <p class="c-end-line" id="cEndLine"></p>
+        <button type="button" class="btn" id="closeBtn">Isara ang sulat 💌</button>
+        <p class="c-reply"><a class="btn btn-ghost reply" id="replyBtn" href="index.html#form">Gumawa ng sariling sulat 💌</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="free-foot" id="freeFoot" hidden><a href="index.html">Gawa sa <b>Tayo Pa Rin</b></a></footer>
+
+<script src="assets/js/cities.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/characters.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/demo.js"></script>
+<script src="assets/js/card.js"></script>
+</body>
+</html>
