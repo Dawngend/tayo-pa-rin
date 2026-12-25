@@ -255,6 +255,7 @@ def test_missing_and_future_date(new_page, site):
     page.click("#makeBtn")
     for name in ("from", "to", "date", "letter"):
         expect(page.locator(f"#{name}-msg")).to_be_visible()
+    expect(page.locator("#from")).to_be_focused()  # the page jumps to the first empty field; typing before that lands there
     fill(page, date="2099-01-01")
     expect(page.locator("#from-msg")).to_be_hidden()
     expect(page.locator("#errSummary")).to_be_hidden()
