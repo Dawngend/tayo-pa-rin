@@ -12,6 +12,13 @@
   TPR.ONLINE_BASE = 'https://tayoparin.pages.dev/card.html#';
   // Pages opened as plain files have no origin to name.
   TPR.messageTarget = () => location.protocol === 'file:' ? '*' : location.origin;
+  // Daily counter: off unless build.py --count turns it on (README, "Counting").
+  // It sends one word (maker, made or read) and nothing else: no names, no date, no letter, no cookie.
+  TPR.COUNT = true;
+  TPR.count = word => {
+    if (!TPR.COUNT || location.protocol === 'file:' || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon('/api/count', word); } catch (e) { /* counting never gets in the way */ }
+  };
   TPR.PROMPTS = [
     'Naaalala ko pa noong…',
     'Ang pinaka-miss ko sa\u2019yo…',

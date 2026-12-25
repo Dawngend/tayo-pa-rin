@@ -49,9 +49,10 @@ def new_page(browser):
     def make(size=PHONE, **options):
         context = browser.new_context(viewport={"width": size[0], "height": size[1]}, **options)
         contexts.append(context)
+        context.route("**/api/count", lambda route: route.fulfill(status=204))
 
         def check_request(r):
-            if not r.url.startswith(("http://127.0.0.1:", "data:", "file:")) or r.method != "GET":
+            if not r.url.startswith(("http://127.0.0.1:", "data:", "file:")) or (r.method != "GET" and not r.url.endswith("/api/count")):
                 problems.append(f"{r.method} {r.url}")
 
         context.on("request", check_request)
@@ -370,7 +371,7 @@ def test_files_and_headers(new_page, online):
     assert response.url.startswith(online + "card")
     assert response.headers["x-robots-tag"] == "noindex"
     policy = response.headers["content-security-policy"]
-    assert "default-src 'none'" in policy and "connect-src 'none'" in policy and "unsafe" not in policy
+    assert "default-src 'none'" in policy and "connect-src 'self'" in policy and "unsafe" not in policy
     page.goto(online)
     page.click("a[href='privacy.html']")
     expect(page.locator("h1")).to_have_text("Privacy at mga patakaran")
@@ -434,3 +435,30 @@ def test_clear_also_forgets_the_link(new_page, site):
     page.evaluate("document.getElementById('clearBtn').click()")
     expect(page.locator("#linkOut")).to_have_value("")
     assert page.get_attribute("#openBtn", "href") is None
+
+
+# ---------------- the daily counter ----------------
+def test_counter_sends_one_word_per_step(new_page, online):
+    maker = new_page()
+    sent = []
+    maker.context.on("request", lambda r: r.method == "POST" and sent.append((r.url, r.post_data, r.headers.get("cookie"))))
+    link = make_link(maker, online)
+    open_card(maker.context.new_page(), link)
+    open_card(maker.context.new_page(), online + "card.html#demo")
+    address = online + "api/count"
+    assert sent == [(address, "maker", None), (address, "made", None), (address, "read", None)]
+
+
+def test_counter_keeps_only_day_word_and_number(new_page, online):
+    page = new_page()
+    page.goto(online + "card.html#demo")
+    writes = page.evaluate("""async () => {
+        const worker = (await import('/_worker.js')).default;
+        const writes = [];
+        const COUNTS = { prepare: sql => ({ bind: (...values) => ({ run: async () => { writes.push(values); } }) }) };
+        for (const body of ['made', 'read', 'hello', 'Migs'])
+            await worker.fetch(new Request(location.origin + '/api/count', { method: 'POST', body }), { COUNTS });
+        return writes;
+    }""")
+    assert [word for _, word in writes] == ["made", "read"]
+    assert all(re.fullmatch(r"\d{4}-\d\d-\d\d", day) for day, _ in writes)

@@ -80,6 +80,7 @@
       return;
     }
     card = res;
+    if (!isDemo) T.count('read');
     $('slots').classList.add('ok'); msg('Ayan! 💗');
     await sleep(450);
     openEnvelope();

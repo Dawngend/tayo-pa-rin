@@ -8,6 +8,7 @@
   let view = 'card', pvReady = false, lastLink = '';
 
   if (location.protocol === 'file:') $('localNote').hidden = false;
+  T.count('maker');
   if (!T.supported()) {
     $('errSummary').textContent = "Luma na ang browser na 'to kaya hindi makakagawa ng link. Subukan sa updated na Chrome o Safari.";
     $('errSummary').hidden = false; $('makeBtn').disabled = true; return;
@@ -183,6 +184,7 @@
       // Some chat apps leave a last "-" or "_" out of the link they underline. A new salt gives a new ending.
       for (let i = 0; i < 6 && /[-_]$/.test(frag); i++) frag = await T.encode(card);
       lastLink = cardUrl() + frag;
+      T.count('made');
       $('linkOut').value = lastLink;
       $('openBtn').href = lastLink;
       $('shareBtn').hidden = !navigator.share;
